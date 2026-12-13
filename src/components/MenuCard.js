@@ -1,12 +1,12 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet,Pressable, Text, View } from 'react-native';
 
 export default function MenuCard({ name, price, details = 'No details yet' }) {
   return (
-    <View style={styles.card}>
+   <Pressable style={styles.card} onPress={onPress}>
       <Text style={styles.name}>{name}</Text>
       <Text style={styles.price}>Rs. {price}</Text>
       <Text style={styles.details}>{details}</Text>
-    </View>
+    </Pressable> 
   );
 }
 

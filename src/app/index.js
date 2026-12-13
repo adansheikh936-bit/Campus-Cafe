@@ -1,5 +1,7 @@
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { FlatList, Button, StyleSheet, Text, View } from 'react-native';
+import { useState} from 'react';
 import MenuCard from '../components/MenuCard';
+
 
 const MENU = [
   { id: '1', name: 'Chicken Biryani', price: 250, details: 'Served hot and with Raita'},
@@ -10,6 +12,19 @@ const MENU = [
 ];
 
 export default function Index() {
+  const [count, setCount] = useState(0);
+  const [total, setTotal] = useState(0);
+
+  const handleAddItem = (price) => {
+    setCount(count + 1);
+    setTotal(total + price);
+  };
+
+  const handleClear = () => {
+    setCount(0);
+    setTotal(0);
+  };
+
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Chai Point Cafe</Text>
@@ -19,10 +34,21 @@ export default function Index() {
         data={MENU}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-         <MenuCard name={item.name} price={item.price} details={item.details} />
+          <MenuCard
+            name={item.name}
+            price={item.price}
+            details={item.details}
+            onPress={() => handleAddItem(item.price)}
+          />
         )}
         ListEmptyComponent={<Text style={styles.empty}>No items found</Text>}
       />
+
+      <View style={styles.footer}>
+        <Text style={styles.order}>Items: {count}</Text>
+        <Text style={styles.order}>Total: Rs. {total}</Text>
+        <Button title="Clear Order" onPress={handleClear} />
+      </View>
     </View>
   );
 }
@@ -31,6 +57,8 @@ const styles = StyleSheet.create({
   container: { flex: 1, padding: 16, backgroundColor: 'white' },
   title: { fontSize: 26, fontWeight: 'bold', marginBottom: 4 },
   count: { fontSize: 14, color: 'grey', marginBottom: 12 },
+  footer: { borderTopWidth: 1, borderColor: 'lightgray', paddingTop: 12 },
+  order: { fontSize: 16, fontWeight: 'bold', marginBottom: 6 },
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
