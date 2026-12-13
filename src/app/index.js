@@ -1,5 +1,5 @@
 import { FlatList, StyleSheet, Text, View } from 'react-native';
-import Menucard from '../components/MenuCard';
+import MenuCard from '../components/MenuCard';
 
 const MENU = [
   { id: '1', name: 'Chicken Biryani', price: 250, details: 'Served hot and with Raita'},
